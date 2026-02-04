@@ -1,0 +1,79 @@
+{% extends "base.html" %}
+
+{% block body %}
+<!DOCTYPE html>
+<html>
+<style>
+form {
+  border-radius: 5px;
+  background-color: #f2f2f2;
+  padding: 20px;
+}
+
+label {display: block;}
+
+input[type=text], select {
+  width: 100%;
+  padding: 12px;
+  margin: 8px 0;
+  display: inline-block;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  box-sizing: border-box;
+}
+
+input[type=submit] {
+  width: 100%;
+  background-color: #4CAF50;
+  color: white;
+  padding: 14px;
+  margin: 8px 0;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+input[type=submit]:hover {
+  background-color: #45a049;
+}
+</style>
+<body>
+
+<h2>Edit Doctor</h2>
+
+<form method="POST">
+    {% csrf_token %}
+  <label for="fname">Doctor Name</label>
+  <input type="text" id="fname" value='{{ddatakey.name}}' name="name" placeholder="Doctor Name..">
+
+  <label for="specialization">Specialization</label>
+  <select id="specialization" name="specialization">
+    <option value=''>--Select specialization--</option>
+    <option value='Neurosurgeons'{% if ddatakey.specialization  ==  'Neurosurgeons' %}selected{% endif %}>Neurosurgeons</option>
+    <option value='Cardiothoracic'{% if ddatakey.specialization  ==  'Cardiothoracic' %}selected{% endif %}>Cardiothoracic</option>
+    <option value='Orthopedic'{% if ddatakey.specialization  ==  'Orthopedic' %}selected{% endif %}>Orthopedic</option>
+  </select>
+
+  <label for="lname">Phone Number</label>
+  <input type="number" id="lname" value='{{ddatakey.phone}}' name="phone" placeholder="Phone Number..">
+
+  <label for="fname">Email</label>
+  <input type="email" id="fname"  value='{{ddatakey.email}}' name="email" placeholder="Email..">
+
+  <label for="department">Department</label>
+  <select id="department" name="department">
+    <option value=''>--Select Department--</option>
+    {% for i in deptaddkey %}
+    <option value='{{i.id}}'{% if i.id  == ddatakey.department.id %}selected{% endif %}>{{i.name}}</option>
+    {% endfor %}
+    
+  </select>
+
+  
+  
+  <input type="submit" value="Submit">
+</form>
+
+</body>
+</html>
+{% endblock body %}

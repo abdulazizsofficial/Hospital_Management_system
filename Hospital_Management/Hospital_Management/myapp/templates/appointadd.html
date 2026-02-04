@@ -1,0 +1,79 @@
+{% extends "base.html" %}
+
+{% block body %}
+<!DOCTYPE html>
+<html>
+<style>
+form {
+  border-radius: 5px;
+  background-color: #f2f2f2;
+  padding: 20px;
+}
+
+label {display: block;}
+
+input[type=text], select {
+  width: 100%;
+  padding: 12px;
+  margin: 8px 0;
+  display: inline-block;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  box-sizing: border-box;
+}
+
+input[type=submit] {
+  width: 100%;
+  background-color: #4CAF50;
+  color: white;
+  padding: 14px;
+  margin: 8px 0;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+input[type=submit]:hover {
+  background-color: #45a049;
+}
+</style>
+<body>
+
+<h2>Take an Appointment</h2>
+
+<form method="POST">
+    {% csrf_token %}
+
+ <label for="patient">Patient</label>
+  <select id="patient" name="patient">
+    <option value=''>--Select Patient--</option>
+    {% for i in pdata2key %}
+    <option value='{{i.id}}'>{{i.name}}</option>
+    {% endfor %}
+  </select>
+
+   <label for="doctor">Doctor</label>
+  <select id="doctor" name="doctor">
+    <option value=''>--Select Doctor--</option>
+    {% for i in ddata2key %}
+    <option value='{{i.id}}'>{{i.name}}</option>
+    {% endfor %}
+  </select>
+
+  <label for="appointment_date">Appointment Date & Time</label>
+<input type="datetime-local" id="appointment_date" name="appointment_date">
+
+  <label for="status">Status</label>
+  <select id="status" name="status">
+    <option value=''>--Select Status--</option>
+    <option value='Pending'>Pending</option>
+    <option value='Completed'>Completed</option>
+    <option value='Cancelled'>Cancelled</option>
+  </select>
+  
+  <input type="submit" value="Submit">
+</form>
+
+</body>
+</html>
+{% endblock body %}

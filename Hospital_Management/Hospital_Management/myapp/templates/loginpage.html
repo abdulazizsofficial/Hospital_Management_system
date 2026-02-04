@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Login Page</title>
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Segoe UI", Tahoma, sans-serif;
+}
+
+body {
+  min-height: 100vh;
+  background: url("https://cdn.pixabay.com/photo/2024/09/21/13/45/ai-generated-9063874_1280.jpg") center/cover no-repeat;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+/* GLASS CARD */
+.glass-card {
+  width: 400px;
+  padding: 40px 35px;
+  background: rgba(255,255,255,0.12);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-radius: 18px;
+  border: 1px solid rgba(255,255,255,0.25);
+  box-shadow: 0 25px 50px rgba(0,0,0,0.3);
+  color: #fff;
+  text-align: center;
+}
+
+/* TITLE */
+.glass-card h2 {
+  font-size: 28px;
+  margin-bottom: 30px;
+  font-weight: 600;
+}
+
+/* LABELS */
+.glass-card label {
+  font-size: 14px;
+  color: rgba(255,255,255,0.85);
+  display: block;
+  margin-bottom: 6px;
+  text-align: left;
+}
+
+/* INPUTS */
+.glass-card input {
+  width: 100%;
+  padding: 12px 10px;
+  margin-bottom: 22px;
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid rgba(255,255,255,0.6);
+  color: #fff;
+  font-size: 15px;
+  outline: none;
+  transition: 0.3s ease;
+}
+
+.glass-card input::placeholder {
+  color: rgba(255,255,255,0.7);
+}
+
+.glass-card input:focus {
+  border-bottom-color: #fff;
+  box-shadow: 0 2px 0 rgba(255,255,255,0.9);
+}
+
+/* BUTTON */
+.glass-card input[type="submit"] {
+  margin-top: 10px;
+  padding: 15px;
+  border: none;
+  border-radius: 10px;
+  background: #ffffff;
+  color: #000;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.glass-card input[type="submit"]:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 15px 25px rgba(0,0,0,0.4);
+}
+
+/* FOOTER TEXT */
+.glass-card .footer {
+  text-align: center;
+  margin-top: 15px;
+  font-size: 14px;
+  color: rgba(255,255,255,0.8);
+}
+
+/* RESPONSIVE */
+@media (max-width: 480px) {
+  .glass-card {
+    width: 100%;
+    padding: 30px 24px;
+  }
+}
+</style>
+</head>
+
+<body>
+<div class="glass-card">
+  <h2>Login</h2>
+  <form method="POST">
+    {% csrf_token %}
+    <label for="lname">User Name</label>
+    <input type="text" id="lname" name="username" placeholder="Your last name" required>
+
+    <label for="password">Password</label>
+    <input type="password" id="password" name="password" placeholder="Enter your password" required>
+
+    <input type="submit" value="Login">
+  </form>
+  <div class="footer">
+    Don't have an account? <a href="{% url 'signup' %}" style="color:#fff; text-decoration:underline;">Sign Up</a>
+  </div>
+</div>
+</body>
+</html>
